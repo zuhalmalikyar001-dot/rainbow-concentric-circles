@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Glowing  circle </title>
+<style>
+    body {
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .sphere {
+        position: relative;
+        width: 300px;
+        height: 300px;
+    }
+
+    .layer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 2px solid;
+        border-radius: 50%;
+        opacity: 0.3;
+        transition: all 0.5s ease;
+    }
+
+    .active {
+        opacity: 1;
+        box-shadow: 0 0 15px currentColor;
+    }
+</style>
+</head>
+<body>
+
+<div class="sphere" id="sphere"></div>
+
+<script>
+const sphere = document.getElementById("sphere");
+const totalLayers = 15;
+
+
+for (let i = 0; i < totalLayers; i++) {
+
+    let layer = document.createElement("div");
+    layer.classList.add("layer");
+
+    let size = 250 - (i * 15); 
+    layer.style.width = size + "px";
+    layer.style.height = size + "px";
+    layer.style.top = (i * 8) + "px";
+
+   
+    layer.style.borderColor = `hsl(${i * 20}, 100%, 60%)`;
+
+    sphere.appendChild(layer);
+}
+
+
+let index = 0;
+const layers = document.querySelectorAll(".layer");
+
+setInterval(() => {
+    if (index < layers.length) {
+        layers[index].classList.add("active");
+        index++;
+    } else {
+        index = 0;
+        layers.forEach(layer => layer.classList.remove("active"));
+    }
+}, 300);
+</script>
+
+</body>
+</html>
